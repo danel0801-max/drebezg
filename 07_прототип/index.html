@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дребезг: покажи, как звучит</title>
+<meta name="description" content="Изобрази звук поломки голосом и узнай, что сказать мастеру.">
+<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a href="#home" aria-label="Дребезг, на главную"><img src="assets/logo.svg" alt="дребезг" width="190"></a><a class="link" href="#pult">К пульту шумов</a></header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Не знаешь, как называется? <span>Покажи, как звучит</span></h1>
+    <p>Изобрази звук поломки голосом или собери его на пульте. Дребезг подскажет вероятные причины и подготовит карточку для мастера.</p>
+    <a class="btn" href="#pult">Показать звук</a>
+  </div>
+  <button class="mouth" id="heroMouth" aria-label="Послушать пример: стиральная машина стучит"><svg viewBox="0 0 400 400" aria-hidden="true"></svg><b>Нажми, я покажу</b></button>
+</section>
+
+<section class="pult" id="pult">
+  <h2>Пульт шумов</h2>
+  <div class="grid">
+    <form id="form">
+      <fieldset><legend>Что шумит?</legend><div class="chips" id="devices"></div></fieldset>
+      <fieldset><legend>Когда появляется звук?</legend><div class="chips" id="moments"></div></fieldset>
+      <fieldset><legend>Как звучит?</legend>
+        <div class="voice">
+          <button type="button" class="btn red" id="rec">Изобразить голосом</button>
+          <p id="recMsg" role="status">Нажми и повтори звук. Записываю 4 секунды, запись остаётся в браузере.</p>
+        </div>
+        <p class="or">Или собери звук сам:</p>
+        <div class="chips small" id="presets"></div>
+        <div class="slider"><label for="rhythm">Ритм</label><output id="o1"></output><input type="range" id="rhythm" min="0" max="12" step="0.5"><small>гудит ровно</small><small>стучит часто</small></div>
+        <div class="slider"><label for="pitch">Высота</label><output id="o2"></output><input type="range" id="pitch" min="0" max="100"><small>низко</small><small>высоко</small></div>
+        <div class="slider"><label for="rough">Шершавость</label><output id="o3"></output><input type="range" id="rough" min="0" max="100"><small>гладко</small><small>скребёт</small></div>
+      </fieldset>
+      <label class="danger"><input type="checkbox" id="danger"> Пахнет гарью, искрит или рядом с проводами вода</label>
+      <button class="btn wide" type="submit">Что это может быть?</button>
+    </form>
+    <div class="stage"><button class="mouth" id="play" aria-label="Послушать собранный звук"><svg viewBox="0 0 400 400" aria-hidden="true"></svg><b id="playText">Послушать звук</b></button></div>
+  </div>
+</section>
+
+<section class="result" id="result" tabindex="-1" hidden></section>
+</main>
+<footer><img src="assets/logo-white.svg" alt="дребезг" width="170"><p>Учебный прототип. Дребезг называет вероятные причины, а не ставит диагноз. Правила подбора пока не проверены мастером.</p></footer>
+<script src="sound.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>
