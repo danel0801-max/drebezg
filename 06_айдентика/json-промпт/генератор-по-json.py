@@ -3,8 +3,8 @@ import json,subprocess,os,re
 J=json.load(open('style.json'));src=open('brand.py').read().split('os.makedirs')[0];exec(src)
 c=J['palette'];E_,B,K,R,P=(c[k]['hex'] for k in('enamel','tape','oil','fault','foam'));V=J['vibration'];sh=J['shape']
 src2=open('brand.py').read();tape=None;exec(re.search(r'def tape.*?</g>\'\n',src2,re.S).group(0))
-size=1;wt=word('БР-Р-Р!',0,0,1,lambda u:0)[1]
-p=W_('БР-Р-Р!',62,250,868/wt,R,lambda u:V['letter_amplitude'])
+size=1;wt=word(J['text']['sound_word'],0,0,1,lambda u:0)[1]
+p=W_(J['text']['sound_word'],62,250,868/wt,R,lambda u:V['letter_amplitude'])
 def side(x0,x1,y0,y1,A,n):
     L=[(x0-(A*(1 if i%2 else 0)),y0+(y1-y0)*i/n) for i in range(n+1)]
     return 'M'+'L'.join(f'{a:.1f} {b:.1f}' for a,b in L)+f'L{x1} {y1}L{x1} {y0}Z'
@@ -19,7 +19,7 @@ for i in range(12):
 n=sh['teeth'];w=416/n
 for i in range(n):p+=f'<rect x="{292+i*w+4:.1f}" y="560" width="{w-8:.1f}" height="{135-abs(i-(n-1)/2)*9:.1f}" rx="17" fill="{E_}"/>'
 p+=f'<ellipse cx="508" cy="1015" rx="170" ry="135" fill="{R}"/><path d="M508 915V985" stroke="#A82410" stroke-width="11" stroke-linecap="round"/></g>'
-a=J['composition']['tape_angles'];p+=tape(-40,1122,1080,88,a[0],'Холодильник ворчит ночью?',50)+tape(70,1222,860,96,a[1],'Поворчи за него',62)
+a=J['composition']['tape_angles'];p+=tape(-40,1122,1080,88,a[0],J['text']['tape_1'],50)+tape(70,1222,860,96,a[1],J['text']['tape_2'],62)
 p+=T(500,1384,23,'Повтори звук голосом и узнай, что сказать мастеру.',a='middle')
 open('json_result.svg','w').write(svg(1000,1414,p,E_))
 open('jr.html','w').write("<meta charset=utf8><style>@font-face{font-family:'Golos Text';src:url(fonts/Golos.ttf);font-weight:400 900}*{margin:0}svg{display:block;width:1000px;height:1414px}</style>"+open('json_result.svg').read())
